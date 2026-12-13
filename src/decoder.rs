@@ -578,8 +578,8 @@ fn samples_to_plane(h: &Header, s: &DecodedSamples) -> Result<(PbmPlane, PbmPixe
         PbmPixelFormat::Gray16Le => {
             let stride = w * 2;
             let mut data = vec![0u8; stride * hh];
-            for i in 0..(w * hh) {
-                let v = scale_to_u16(s.samples[i], h.maxval);
+            for (i, &sample) in s.samples[..w * hh].iter().enumerate() {
+                let v = scale_to_u16(sample, h.maxval);
                 let off = i * 2;
                 data[off..off + 2].copy_from_slice(&v.to_le_bytes());
             }
